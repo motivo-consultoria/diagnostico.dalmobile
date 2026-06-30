@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Organizacional — Dálmobile Fare | Motivo Consultoria</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --obsidian: #0F0F0F;
+    --warm-white: #F8F5F0;
+    --champagne: #D4AF7A;
+    --champagne-light: #EDD89A;
+    --clay: #8C5E3C;
+    --muted: #6B6560;
+    --rule: #E2DDD8;
+    --section-bg: #FAFAF8;
+    --accent-green: #2D4A3E;
+    --accent-terracotta: #C4704A;
+    --accent-blue: #2A3F6B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--warm-white);
+    color: var(--obsidian);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--obsidian);
+    color: var(--warm-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,175,122,0.15);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,175,122,0.25);
+  }
+
+  .cover-top { display: flex; align-items: center; gap: 16px; }
+  .motivo-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    border: 1px solid rgba(212,175,122,0.4);
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+  .doc-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cover-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 80px 0 40px; }
+
+  .cover-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--champagne);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--champagne);
+    margin-bottom: 40px;
+  }
+
+  .cover-desc {
+    max-width: 520px;
+    color: rgba(248,245,240,0.6);
+    font-size: 14px;
+    line-height: 1.8;
+    border-left: 2px solid var(--champagne);
+    padding-left: 20px;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(248,245,240,0.1);
+    padding-top: 28px;
+  }
+
+  .cover-footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(248,245,240,0.35);
+    letter-spacing: 0.1em;
+    line-height: 2;
+  }
+
+  .cover-pillars {
+    display: flex; gap: 12px;
+  }
+  .pillar-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .chip-op { border-color: var(--accent-green); color: #6DB894; }
+  .chip-ld { border-color: var(--champagne); color: var(--champagne); }
+  .chip-co { border-color: var(--accent-terracotta); color: #E8957A; }
+
+  /* ─── LAYOUT ─── */
+  .page { max-width: 960px; margin: 0 auto; padding: 72px 48px; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex; align-items: center; gap: 20px;
+    margin-bottom: 48px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--rule);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-title-wrap { flex: 1; }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--obsidian);
+  }
+
+  /* ─── DIVIDER BETWEEN SECTIONS ─── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 72px 0;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    margin-top: 36px;
+    color: var(--obsidian);
+  }
+  h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    margin-bottom: 8px;
+    margin-top: 24px;
+  }
+  p { margin-bottom: 16px; color: #2A2A2A; }
+
+  /* ─── SWOT GRID ─── */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 32px 0;
+    border: 1px solid var(--rule);
+  }
+  .swot-cell {
+    padding: 28px 28px 24px;
+    background: var(--warm-white);
+  }
+  .swot-cell.top-left { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .swot-cell.top-right { border-bottom: 1px solid var(--rule); }
+  .swot-cell.bottom-left { border-right: 1px solid var(--rule); }
+  .swot-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .label-opp { color: var(--accent-green); }
+  .label-threat { color: var(--accent-terracotta); }
+  .label-strength { color: var(--accent-blue); }
+  .label-weakness { color: var(--muted); }
+  .swot-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .swot-list { list-style: none; }
+  .swot-list li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+    color: #333;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .swot-list li:last-child { border-bottom: none; }
+  .swot-list li::before {
+    content: '—';
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--champagne);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* ─── STAT CARDS ─── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .stat-card {
+    padding: 24px 20px;
+    border: 1px solid var(--rule);
+    background: var(--section-bg);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--obsidian);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-unit {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--champagne);
+    margin-left: 2px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .stat-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--rule);
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+    color: #aaa;
+  }
+
+  /* ─── PILLAR TABLE ─── */
+  .brand-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 13.5px;
+  }
+  .brand-table th {
+    text-align: left;
+    padding: 10px 16px;
+    background: var(--obsidian);
+    color: var(--warm-white);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .brand-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    color: #2A2A2A;
+    line-height: 1.5;
+  }
+  .brand-table tr:last-child td { border-bottom: none; }
+  .brand-table tr:nth-child(even) td { background: var(--section-bg); }
+  .brand-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .tag-a { background: #0F0F0F; color: #D4AF7A; }
+  .tag-b { background: #2D4A3E; color: #a8d5be; }
+  .tag-c { background: #E8ECF4; color: #2A3F6B; }
+
+  /* ─── INSIGHT BOX ─── */
+  .insight-box {
+    background: var(--obsidian);
+    color: var(--warm-white);
+    padding: 32px 36px;
+    margin: 32px 0;
+    position: relative;
+  }
+  .insight-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 100px;
+    color: rgba(212,175,122,0.12);
+    position: absolute;
+    top: -10px; left: 24px;
+    line-height: 1;
+  }
+  .insight-box p {
+    color: rgba(248,245,240,0.85);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 0;
+    position: relative;
+  }
+  .insight-box .insight-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--champagne);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+    position: relative;
+  }
+
+  /* ─── ATTENTION / OPPORTUNITY CARDS ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 28px 0;
+  }
+  .card {
+    padding: 24px;
+    border: 1px solid var(--rule);
+  }
+  .card.opp { border-left: 3px solid var(--accent-green); }
+  .card.att { border-left: 3px solid var(--accent-terracotta); }
+  .card-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .card.opp .card-eyebrow { color: var(--accent-green); }
+  .card.att .card-eyebrow { color: var(--accent-terracotta); }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card p { font-size: 13.5px; color: #444; margin-bottom: 0; }
+
+  /* ─── DIAGNOSIS BLOCK ─── */
+  .diagnosis-block {
+    border: 1px solid var(--rule);
+    margin: 24px 0;
+    overflow: hidden;
+  }
+  .diagnosis-block-header {
+    background: var(--section-bg);
+    padding: 18px 24px;
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .diag-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .diag-icon.green { background: rgba(45,74,62,0.12); }
+  .diag-icon.gold { background: rgba(212,175,122,0.15); }
+  .diag-icon.terra { background: rgba(196,112,74,0.12); }
+  .diag-block-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--obsidian);
+  }
+  .diagnosis-block-body { padding: 24px; }
+  .diag-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13.5px;
+    align-items: flex-start;
+  }
+  .diag-row:last-child { border-bottom: none; }
+  .diag-row-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+  .diag-row-value { color: #2A2A2A; line-height: 1.6; }
+
+  /* ─── ACTION PLAN ─── */
+  .action-pillar {
+    margin: 32px 0;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .action-pillar-header {
+    padding: 22px 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .ap-header-green { background: var(--accent-green); }
+  .ap-header-gold { background: #5C4A2A; }
+  .ap-header-terra { background: #7A3A20; }
+  .ap-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 50px;
+  }
+  .ap-title-wrap { flex: 1; }
+  .ap-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .ap-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .ap-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 4px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .action-list { padding: 0; }
+  .action-item {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--rule);
+    display: flex; gap: 20px;
+    align-items: flex-start;
+  }
+  .action-item:last-child { border-bottom: none; }
+  .action-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--champagne);
+    flex-shrink: 0;
+    margin-top: 2px;
+    width: 24px;
+  }
+  .action-content { flex: 1; }
+  .action-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--obsidian);
+    margin-bottom: 6px;
+  }
+  .action-desc { font-size: 13.5px; color: #444; line-height: 1.65; margin-bottom: 0; }
+  .action-tags {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .action-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+  }
+
+  /* ─── VALUES BAND ─── */
+  .values-band {
+    background: var(--obsidian);
+    padding: 40px 72px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px;
+  }
+  .value-item { text-align: center; flex: 1; }
+  .value-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--warm-white);
+    margin-bottom: 4px;
+  }
+  .value-desc {
+    font-size: 11px;
+    color: rgba(248,245,240,0.4);
+    font-style: italic;
+  }
+  .value-sep {
+    width: 1px; height: 40px;
+    background: rgba(248,245,240,0.1);
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  .doc-footer {
+    background: var(--obsidian);
+    color: rgba(248,245,240,0.35);
+    padding: 32px 72px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .doc-footer span { color: var(--champagne); }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    padding: 20px 24px;
+    border-left: 3px solid var(--champagne);
+    background: var(--section-bg);
+    margin: 24px 0;
+    font-size: 13.5px;
+    color: #333;
+    line-height: 1.7;
+  }
+  .callout strong { color: var(--obsidian); }
+
+
+  /* ─── LOGO HEADER/FOOTER ─── */
+  .doc-header {
+    background: var(--obsidian);
+    padding: 16px 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(212,175,122,0.2);
+  }
+  .doc-header-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(248,245,240,0.35);
+  }
+  .doc-footer-logo {
+    height: 36px;
+    mix-blend-mode: lighten;
+  }
+  .doc-header-logo {
+    height: 44px;
+    mix-blend-mode: lighten;
+  }
+
+  @media print {
+    .cover { min-height: auto; page-break-after: always; }
+    .page { padding: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     CAPA
+══════════════════════════════════════════ -->
+<div class="doc-header">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0CAIAAABEtEjdAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAEwWlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDI2LTAxLTIyPC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkV4dElkPjIzNWZlN2VjLWZjMjItNGNhYS1hNDcyLWYxZTk5MTIwZmJjYTwvQXR0cmliOkV4dElkPgogICAgIDxBdHRyaWI6RmJJZD41MjUyNjU5MTQxNzk1ODA8L0F0dHJpYjpGYklkPgogICAgIDxBdHRyaWI6VG91Y2hUeXBlPjI8L0F0dHJpYjpUb3VjaFR5cGU+CiAgICA8L3JkZjpsaT4KICAgPC9yZGY6U2VxPgogIDwvQXR0cmliOkFkcz4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJz4KICA8ZGM6dGl0bGU+CiAgIDxyZGY6QWx0PgogICAgPHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz5Nb3Rpdm9fbG9nb21hcmNhICAtIDEyPC9yZGY6bGk+CiAgIDwvcmRmOkFsdD4KICA8L2RjOnRpdGxlPgogPC9yZGY6RGVzY3JpcHRpb24+CgogPHJkZjpEZXNjcmlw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lXPnzs3UaqtXry4uLs7UasDQEffgsrKyamtrM7JUYWHhPffck5GlgKEm7vHNmTPn5ptvHvw6Dz30UPcbcoCRzJ77qLBx48YdO3b8/vvvA15hzpw5ixcvztT1FBQUTJ06tccXgbvr7Ow8dOjQDz/80OeCZ5555sSJE3v8UFZWVtJkzJgxM2fO7H3B1tbWL7/8svf19+7d29HR0X0yffr0goKCpKc1NzcP7DM/YcKEkpKSpGFnZ+cnn3zSy1HTpk076aSTxo7t4/u29vb27777bmS+NYGMEPdRobCwcN26dWvWrBnwCrW1tamV7K/y8vJly5ZdfPHFp5xySvpHtbW17du3b+fOndu3b//22297fM5zzz13xRVXpLlgbm7uRx991PtzmpqaysrKuh7W19en8yammpqapUuXJj3tyiuvfOutt9K8tu5uvfXWJ554Imn42WefnXfeeUnD8ePH33jjjYsWLSorK5s0aVL6p2htbf3www9feuml+vr61tbWAVwkI5ZtmdGiqqpqwK+FLlu2bJCvys6YMePdd9995ZVXFi5c2K+yJxKJnJycc88994EHHvj0009H1aZ/eXl56vDll19Ofdrnn3/+7LPPzp8/v19lTyQSeXl58+bNq6ur27t374IFCwZ+rYw84j5a5OXlPfLIIwM7cOPGjYM59dy5c997771LLrlkMIskEon8/PwtW7bU1dUNcp2jQmFh4bx585KGHR0dL7zwQvfJXXfdtWvXrqKiokGerri4eNeuXTfccMMg12HkEPdRpKKiYv78+f09as2aNaeddtqAT1pcXLx79+7jjz9+wCskqaqqGg3fv99yyy05OTlJw/fff/+rr77qerho0aK6urrBb5f9Kzs7u76+/qKLLsrIagw7cR9FxowZs3nz5n4dUlRUdPfddw/mpFu3bj3hhBMGs0KqDRs2DP571ZFs3LhxPd7gVF9f3/XngoKCxx9/vM8XTvslJyfn6aefzuCCDCNxD6ujo6OzszNpWFpaunz58vQX2bRp04QJE5KG7e3taR5+4YUXXnXVVemfLk0TJ0688847M77syHHTTTel/m+ppaWlsbGx6+Htt98+bdq0jJ965syZV199dcaX5f/nbpmwDh8+/Prrr1933XVJ8/Xr17/44ou//vprnytcdtllCxcuTJ03Njam3hPSo//aw21ubt63b9/hw4f7XGHKlCmzZs1K3aC4/vrrV61a1fVwz549/3VXX3l5edKPhWlvb9+5c2fv5/3666/7vLYhMnbs2JUrV6bOGxsb29rauh6mfmUTiURnZ2dTU9PBgweT7tFMlZWVVVRUdMEFF6R+aPHixa+99lo/r5oRR9wju++++xYsWJD0g3+nTp1aXV2dzrb1Y489lvq//i+++KKhoSHNuJ9//vmpw7q6un5t9ZSWlr7zzjt5eXndh2eccUZRUVHXbwjZsGHDfx3e0tKSFPe2traKior0L+B/tnz58tQfsfnHH388+eST3SfnnHNO0nM6OjoqKyt37NjRr3M988wzScPZs2envwIjlm2ZyJqbm7du3Zo6v+OOO84666zej73ttttmzZqVOl+3bl362zInn3xy0qS9vX3t2rVpHv6vpqam3bt3p877/CscjfLz83t8O8Lzzz9/8ODBroeTJ09O/SmVTU1N/Sp7IpHYtm1b6q/Qmj59er8WYWQS9+BqampS3+GZm5v76KOP9nJUfn5+dXV16vzNN99Mvc+6F8cdd1zS5McffxzAm2W6d61Lxl+nHQlqampOPfXUpOFff/2V9PWaMmVK6rE9fpb69P333ydNcnJyMnh3E8NF3IP77bffampqUufXXHNNL29auf/++1PfavT333933+ZOR6bu5ehxBzmzN4qMBP/1cndDQ8M333zTfdLj3z319fN0jJLP7SjkSxjftm3beny3/ebNm3v8N1xSUrJixYrUeUNDw8cff5z56yORSCQSubm59fX1qS8d//TTT+vXrx+WS+Ko9g8AAAD//+3dW2iX9R/A8cchE5ZZ/mmYRKmdKMqgmoekQHIj1BkrCIkVEWb266IoisXSvFlEYrvpNIO86IQdKCMqxE3dhSU6D5nQhpKaNsW5zLmpoM7/xUBkvzl3atvv83u9rtbz++3Z13z2Zj77Pt+vuGeFsrKy9B/rJk+e/MILL6S/+e23307ffPXYsWMS859655130heNSZKkoqKiqalp8MdDphP3rFBdXf3dd9+lHy8vL++0imFRUVFJSUn6O5cvX37o0KH/anxZ74knnujyhszWrVvffffdwR8PAYh7tnjttddOnTrV6WB+fv7F68bk5OQsW7ZsxIgRnd62Z8+e5cuX/+dDzFYPPPDAihUr0m+RnTx58plnnrnsjHXokrhni0tNi1y4cOGFuwGpVKrLp1oWL1588eMzDKB77rnn66+/zsvLS39p6dKl3S/dDt0Q9yzS5bTI3Nzcjml2Y8eOXbx4cfpnbdiw4csvvxyM8WWf6dOnr1mzZty4cekvrVmzxr+W6A9xzyKXmhb50EMPlZSULF26NH329Llz58rKygZldFnn8ccf//nnn6+55pr0l/74448B3PeK7CTu2eVS0yIrKysXLVqUfvzTTz/dvHlzn79c+rOsfVufduTILtbJ6PmDssPN6NGj33///c8//zz9Ia8kSZqamh599NHuN8Dr8s/e5f+ly+ryb+Ts2bN9OBXDirhnnS6nRU6aNCn9cfaWlpYub9T0XKdd6JIkyc/PT1+T4LJuvvnm9IP//vtvH4c1dHJyclKpVENDw/PPP5/+i+skSY4fPz5//vz6+vruz3Pw4MH0g33YaSsnJ2fSpEmdDp45c6Yn68oxzIl71rnUtMh0lZWV6c+m98qRI0c6HcnJyamqqurVbnCPPfZYcXFx+vGLt60YzkaMGHHdddfNnTu3srLyzz///OCDDy61VG9zc/PcuXPXr19/2XP+888/6as43Hnnna+//nrPBzZy5Mhly5aNHz++0/F+/qUzTFgVMht1uVpkJ3v37u1+/Zme2LRpU/reT4888khRUdHevXt7MgNn3Lhx6WutJEly4MCB3bt393N4g2Pt2rU9eduhQ4cefvjhurq6Hp52y5YtM2fO7HSwoqLixRdfPHjwYE+W/L3++us7PeXQoT834hg+xD0bdUyLfOWVV7p5zxtvvJE+L763Pvvss/Ly8vT7D6NHj548eXJ/ztyr9cuGvw0bNjz11FN//fVXzz/lm2++SY97kiT5+fn5+fn9GcyqVav68+kME27LZKkup0VesHHjxk4bMfdNfX39xZsHDZSWlpbKysoBP+2QOHv27FtvvTVr1qxelT1JkpUrVzY0NAz4eOrq6np4145hTtyz1KWmRSZJcu7cud6u/tiNl19+OX3F8H4qKyvrbQoHR2+fJq2pqZk+fXp5eXkfHkM9depUKpU6ffp0bz+xG62tralUagBPyBAS9+x1qWmRq1at+uWXXwbqqzQ1Nc2ePXv//v0Dcrb29vYlS5ZUVVUNyNkGXM9/Fbl58+aSkpLCwsKtW7f2+cutX7++tLR0oPre0tIyf/78nt/0Z5gT96yWPi3yxIkTvZpx0RP19fVTp0794osv+jkzvb6+vri4uKKiYqAGNuBWrFhx9OjRbt5w9OjRqqqqe++9d9q0ad9//33/v+K33347Y8aMTZs29fM8a9eunTZtmq1TI/EL1axWXV29fPnyV199teM/z5w589JLLw3UT9kXO3LkSGlp6ZtvvrlgwYIZM2bccsstV199dU8eaDp+/Pjhw4d//fXX1atX//DDD8N8Fa0DBw50THksKCgYNWpUe3v7sWPHDh8+vGfPnp07d9bW1tbW1g7480Hbt2+/7777CgsLS0tLCwoKbrjhhjFjxlz2s9rb25ubmw8ePLhu3bqvvvrKDJl4uniMgmxTWFg4a9as06dPr169+rfffhvq4USQm5ubm5vb2to61AMhe4k7QEDiDhCQuAMEJO4AAYk7QEDiDhCQuAME5AnVIPLy8qZMmdL9Kr7Qjby8vIKCApdQGOKe8ebNm7dt27bW1tbNmze3tbXV1dXNnj17qAdFJpk3b97WrVtbW1u3bNnScQnNmTNnqAdFf7ktk9k++eSTJ598Mv34ypUrFyxYMPjjIeOsXLny6aef7vK4Syij9WW3YoaJ5557rry8vOPjlpaW33///corrxw1alSSJHfffffff//d5aKPcMGiRYuWLFnS8XFLS8uuXbtGjx594RJqbGx0CWUuP7lnqquuuqqxsTEvLy9JkoULF3788cfnz5/v2H/5vffeS5Kkra3t2muvtbwJl3LxJZRKpT766KP29vacnJxnn332ww8/TJKkra1t/PjxJ06cGOqR0hfinqkKCws7Nuesrq4uKiq6+KWampoHH3wwSZJ9+/adPHlyaMbHsHfFFVdMmDAhSZJ169Z12ur2wiU0c+bM2traoRkf/WPJ30x1YQ/S9H84b9++veM7c+LEiYM8KjJR+oYh27Zt67iE7rrrLnHPUGbLZKqmpqaOD/73v/91emns2LGDPhwyWDeXUHNz86APh4HhtkymuuOOO3bt2pUkSVNT08SJEy/cfhkzZsy+ffs6vjmLi4sHfP9Swrjppps6doPq5hK67bbb/ottuBkE4p7BLtwY3b17d1VVVUNDw+23355KpW688cakq3vx0En3l1BNTU1hYeFQj5E+EvcMNmHChI65a+kvtbW13XrrrY2NjYM/KjKISygw99wz2P79+6dOnbpjx45Ox3fs2DFlyhTfllzWpS6huro6l1Cm85N7xsvJyZkzZ879998/efLknTt3bty48aeffhrmG0kzrKRfQj/++OP58+eHelz0i7gDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBPR/NBNvoRIuU64AAAAASUVORK5CYII=" alt="Motivo Consultoria" class="doc-header-logo">
+  <div class="doc-header-right">Diagnóstico Organizacional · Dálmobile Fare · 2026</div>
+</div>
+
+<div class="cover">
+  <div class="cover-top">
+    <div class="motivo-badge">Motivo Consultoria</div>
+    <div class="doc-type">Diagnóstico Organizacional · Confidencial</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-eyebrow">Grupo Fare · Poços de Caldas, MG · 2026</div>
+    <div class="cover-title">Dálmobile<br>Fare</div>
+    <div class="cover-subtitle">Diagnóstico & Proposta de Desenvolvimento</div>
+    <div class="cover-desc">
+      Análise do mercado de móveis planejados no Brasil, mapeamento do ecossistema Fare (Dálmobile · Inusittá · Ateliê) e plano de mobilização em três pilares estratégicos para elevar a operação ao próximo nível de resultado e maturidade organizacional.
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-footer-left">
+      ELABORADO POR MOTIVO CONSULTORIA<br>
+      GUSTAVO BONAFÉ · DESENVOLVIMENTO ORGANIZACIONAL<br>
+      JUNHO 2026
+    </div>
+    <div class="cover-pillars">
+      <div class="pillar-chip chip-op">Otimização da Operação</div>
+      <div class="pillar-chip chip-ld">Dev. de Lideranças</div>
+      <div class="pillar-chip chip-co">Potencial. Comercial</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SEÇÃO 1 — PANORAMA DO MERCADO
+══════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Contexto Setorial</div>
+      <div class="section-title">Panorama do Mercado Brasileiro de Móveis Planejados</div>
+    </div>
+  </div>
+
+  <p>O mercado de móveis planejados no Brasil ocupa uma posição estratégica desproporcional ao seu tamanho em volume. Apesar de representar menos de 9% das unidades produtoras do setor moveleiro, responde por uma fatia expressiva do valor gerado — um paradoxo virtuoso que define a lógica competitiva do segmento: crescer em valor mesmo diante da queda em volume, impulsionado pela busca crescente por personalização, exclusividade e durabilidade.</p>
+
+  <!-- ESTATÍSTICAS -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-number">R$20,8<span class="stat-unit">bi</span></div>
+      <div class="stat-label">Consumo no varejo de planejados em 2024</div>
+      <div class="stat-source">FONTE: IEMI / ABIMÓVEL 2025</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">+11,1<span class="stat-unit">%</span></div>
+      <div class="stat-label">Crescimento em valor vs. 2023</div>
+      <div class="stat-source">FONTE: IEMI / SETOR MOVELEIRO</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">17,5<span class="stat-unit">%</span></div>
+      <div class="stat-label">Do valor total da produção moveleira nacional gerado por planejados</div>
+      <div class="stat-source">FONTE: IEMI 2025</div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-number">R$91,5<span class="stat-unit">bi</span></div>
+      <div class="stat-label">Faturamento total do setor moveleiro em 2024</div>
+      <div class="stat-source">FONTE: MOVERGS 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">+7 a 10<span class="stat-unit">%/a</span></div>
+      <div class="stat-label">Taxa média de crescimento anual do segmento nos últimos 5 anos</div>
+      <div class="stat-source">FONTE: ABIMÓVEL</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">42<span class="stat-unit">%</span></div>
+      <div class="stat-label">Dos pontos de venda de planejados concentrados na Região Sudeste</div>
+      <div class="stat-source">FONTE: IEMI 2025</div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <span class="insight-label">Paradoxo Estratégico do Setor</span>
+    <p>Entre 2019 e 2024, o volume de peças vendidas recuou 7,4%, enquanto o valor nominal cresceu 37,7%. O segmento de alto padrão demonstrou a maior resiliência: quem opera no topo da pirâmide não disputa preço — disputa percepção de valor, relacionamento e experiência. Esta é a arena em que a Dálmobile Fare compete.</p>
+  </div>
+
+  <h3>Cozinhas lideram; corporativo ganha força</h3>
+  <p>As cozinhas representam cerca de 38–40% da produção nacional de planejados em unidades — e ainda mais em ticket médio quando combinadas a projetos integrados. O segmento corporativo, impulsionado pelo modelo de trabalho híbrido, pela NR-17 (ergonomia) e pela crescente demanda por ambiências diferenciadas, emerge como vetor de crescimento relevante especialmente para revendas com equipe de projetos qualificada.</p>
+
+  <h3>O Sudeste como epicentro — e Sul de Minas como fronteira de expansão</h3>
+  <p>Com 42% dos pontos de venda de planejados concentrados no Sudeste, a região oferece um ecossistema maduro de consumo, arquitetura e design. Poços de Caldas e o eixo Sul de Minas / Leste Paulista representam um mercado intermediário com crescimento imobiliário consistente, alta penetração de classe A regional e competição ainda menos consolidada do que nas capitais — janela de oportunidade concreta para uma operação que já possui estrutura, marca e infraestrutura.</p>
+
+  <!-- SWOT -->
+  <h3>Análise Setorial: Forças, Fraquezas, Oportunidades e Ameaças</h3>
+
+  <div class="swot-grid">
+    <div class="swot-cell top-left">
+      <span class="swot-label label-strength">Forças Necessárias</span>
+      <div class="swot-title">O que o mercado requer</div>
+      <ul class="swot-list">
+        <li>Capacidade técnica de projeto milimétrico e customização total</li>
+        <li>Equipe consultiva com repertório de design e vendas</li>
+        <li>Relacionamento sólido com especificadores (arquitetos e designers)</li>
+        <li>Prazo de entrega competitivo e montagem própria de qualidade</li>
+        <li>Marca com garantia, reputação e histórico comprovado</li>
+        <li>Experiência de showroom que inspira e converte</li>
+      </ul>
+    </div>
+    <div class="swot-cell top-right">
+      <span class="swot-label label-weakness">Fraquezas que Atrapalham</span>
+      <div class="swot-title">O que pode frear o crescimento</div>
+      <ul class="swot-list">
+        <li>Taxa de conversão baixa (mercado médio: 20–35%; benchmarks de alto padrão: 15–25%)</li>
+        <li>Processos internos fragmentados que geram ruídos na jornada do projeto</li>
+        <li>Falta de ritos de gestão e métricas claras de acompanhamento</li>
+        <li>Dependência excessiva dos sócios nas decisões operacionais</li>
+        <li>Dificuldade de retenção e formação de mão de obra qualificada no interior</li>
+        <li>Comunicação interna insuficiente para escala</li>
+      </ul>
+    </div>
+    <div class="swot-cell bottom-left">
+      <span class="swot-label label-opp">Oportunidades</span>
+      <div class="swot-title">O que o cenário oferece</div>
+      <ul class="swot-list">
+        <li>Crescimento imobiliário residencial e corporativo em Poços de Caldas e região</li>
+        <li>Expansão natural para Sul de Minas e Leste Paulista com mesmo CNPJ e equipe</li>
+        <li>Demanda crescente por ambientes de trabalho híbridos e ergonômicos</li>
+        <li>Movimento de digitalização do processo de venda (render, tour virtual, IA)</li>
+        <li>Mercado de alto padrão mais resiliente a crises econômicas</li>
+        <li>Estratégia multiband (Dálmobile + Inusittá + Ateliê) capturando toda pirâmide</li>
+      </ul>
+    </div>
+    <div class="swot-cell">
+      <span class="swot-label label-threat">Ameaças</span>
+      <div class="swot-title">O que exige atenção</div>
+      <ul class="swot-list">
+        <li>Taxa de juros elevada reduz crédito imobiliário e compras parceladas de alto valor</li>
+        <li>Concorrência de marcas premium nacionais e importadas em expansão para o interior</li>
+        <li>Aumento do custo de MDF, ferragens e insumos com variação cambial</li>
+        <li>Canais digitais e plataformas de mobiliário reduzindo fricção na comparação de preços</li>
+        <li>Escassez de mão de obra qualificada (montadores, projetistas) no interior de MG</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Tendências para 2025–2026</h3>
+  <p>Três vetores moldam o horizonte imediato do setor: <strong>sustentabilidade</strong> (materiais certificados, baixo impacto, durabilidade como argumento de venda), <strong>tecnologia integrada</strong> (iluminação LED embutida, automação, renders hiperrealistas no processo de venda) e <strong>personalização radical</strong> (o consumidor de alto padrão quer o ambiente como extensão da sua identidade, não uma configuração de catálogo). No segmento corporativo, a demanda por <strong>mobiliário híbrido e ergonômico</strong> — impulsionada pelo retorno gradual aos escritórios em modelo misto — abre uma vertical ainda pouco explorada no interior paulista-mineiro.
+  </p>
+
+  <hr class="section-divider">
+
+  <!-- ══════════════════════════════════════════
+       SEÇÃO 2 — ECOSSISTEMA FARE
+  ══════════════════════════════════════════ -->
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Ecossistema Multimarca</div>
+      <div class="section-title">Oportunidades e Pontos de Atenção para os 3 Pilares do Grupo Fare</div>
+    </div>
+  </div>
+
+  <p>O Grupo Fare opera com uma arquitetura de marcas que cobre três camadas de mercado — uma vantagem competitiva estrutural rara para uma operação de interior. Cada marca responde a um perfil de cliente, um ticket médio e um ritmo de projeto distintos. A força do ecossistema é real; o risco está na canibalização e na confusão de posicionamento caso as fronteiras não sejam geridas com clareza.</p>
+
+  <!-- TABELA DE MARCAS -->
+  <table class="brand-table">
+    <thead>
+      <tr>
+        <th>Marca</th>
+        <th>Público-Alvo</th>
+        <th>Posicionamento</th>
+        <th>Ticket Médio Estimado</th>
+        <th>Ritmo de Projeto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Dálmobile Fare</strong></td>
+        <td><span class="brand-tag tag-a">Classe A / A+</span></td>
+        <td>Alta personalização, experiência premium, arquitetos como aliados estratégicos</td>
+        <td>R$ 60k – R$ 300k+</td>
+        <td>Longo (60–180 dias)</td>
+      </tr>
+      <tr>
+        <td><strong>Inusittá</strong></td>
+        <td><span class="brand-tag tag-b">Classe B / B+</span></td>
+        <td>Design acessível, ambientes conectores, portfólio residencial completo</td>
+        <td>R$ 15k – R$ 60k</td>
+        <td>Médio (45–90 dias)</td>
+      </tr>
+      <tr>
+        <td><strong>Ateliê</strong></td>
+        <td><span class="brand-tag tag-c">Classes B- / C+</span></td>
+        <td>Praticidade, agilidade, projetos simples e entrega rápida</td>
+        <td>R$ 5k – R$ 20k</td>
+        <td>Curto (15–45 dias)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Oportunidades do Ecossistema Fare</h3>
+
+  <div class="card-grid">
+    <div class="card opp">
+      <div class="card-eyebrow">Oportunidade</div>
+      <div class="card-title">Jornada ascendente de marca</div>
+      <p>Um cliente que começa pelo Ateliê numa reforma simples pode migrar para Inusittá em 3 anos e virar cliente Dálmobile na construção do imóvel definitivo. O Grupo Fare pode cultivar essa jornada de forma intencional com CRM e programa de fidelização integrado.</p>
+    </div>
+    <div class="card opp">
+      <div class="card-eyebrow">Oportunidade</div>
+      <div class="card-title">Captação multicanal com arquitetos</div>
+      <p>O programa de relacionamento com especificadores da Dálmobile pode alimentar os três pilares. Um arquiteto fidelizado indica projetos de alto padrão à Dálmobile e encaminha clientes de tickets menores à Inusittá — gerando receita sem canibalização.</p>
+    </div>
+    <div class="card opp">
+      <div class="card-eyebrow">Oportunidade</div>
+      <div class="card-title">Capacidade operacional compartilhada</div>
+      <p>Montadores próprios, equipe administrativa e estrutura de projetos podem atender as três marcas com escalonamento inteligente de prioridades. A eficiência operacional do Grupo Fare é um ativo que se multiplica com gestão.</p>
+    </div>
+    <div class="card opp">
+      <div class="card-eyebrow">Oportunidade</div>
+      <div class="card-title">Expansão geográfica com menor risco</div>
+      <p>Sul de Minas e Leste Paulista podem ser acessados primeiro pela Inusittá e Ateliê (ticket menor, decisão de compra mais rápida) antes de uma expansão da Dálmobile — reduzindo o risco de capital na entrada em novos mercados.</p>
+    </div>
+  </div>
+
+  <h3>Pontos de Atenção</h3>
+
+  <div class="card-grid">
+    <div class="card att">
+      <div class="card-eyebrow">Atenção</div>
+      <div class="card-title">Canibalização de posicionamento</div>
+      <p>Sem fronteiras de comunicação nítidas, clientes do perfil Dálmobile podem ser "convencidos" a optar pela Inusittá por preço. É fundamental que a equipe comercial domine a diferença de proposta de valor entre as marcas e saiba migrar o cliente para a marca correta.</p>
+    </div>
+    <div class="card att">
+      <div class="card-eyebrow">Atenção</div>
+      <div class="card-title">Sobrecarga das lideranças</div>
+      <p>Três operações com ritmos e públicos distintos exigem lideranças com repertório de gestão e capacidade de delegar. O modelo atual, com sócios presentes no dia a dia de todas as frentes, é insustentável para escalar sem desenvolvimento de uma segunda linha de liderança.</p>
+    </div>
+    <div class="card att">
+      <div class="card-eyebrow">Atenção</div>
+      <div class="card-title">Processos não padronizados entre marcas</div>
+      <p>Cada marca em um estágio diferente de maturidade operacional cria inconsistências na jornada do cliente e dificulta a gestão estratégica. A sistematização dos processos é condição base para o crescimento organizado.</p>
+    </div>
+    <div class="card att">
+      <div class="card-eyebrow">Atenção</div>
+      <div class="card-title">Taxa de conversão como termômetro crítico</div>
+      <p>A taxa de 10% relatada para a Dálmobile está bem abaixo do benchmark de operações de alto padrão (15–25%). Isso indica gargalos no processo consultivo, na qualificação de leads ou na jornada da visita à proposta — ponto prioritário de intervenção.</p>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ══════════════════════════════════════════
+       SEÇÃO 3 — ANÁLISE DO MOMENTO
+  ══════════════════════════════════════════ -->
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Leitura Organizacional</div>
+      <div class="section-title">Análise do Atual Momento da Organização</div>
+    </div>
+  </div>
+
+  <!-- VALORES -->
+  <h4>Identidade & Cultura</h4>
+  <p>A Dálmobile Fare carrega uma cultura organizacional que já possui substância — um conjunto de valores vivenciados e não apenas declarados, que sustentam a coesão da equipe e a reputação no mercado. Este é um ativo raro, especialmente em organizações de porte médio no interior, e representa a fundação sobre a qual todo o desenvolvimento será construído.</p>
+</div>
+
+<div class="values-band">
+  <div class="value-item">
+    <div class="value-word">Cuidado</div>
+    <div class="value-desc">Com o crescimento de cada pessoa</div>
+  </div>
+  <div class="value-sep"></div>
+  <div class="value-item">
+    <div class="value-word">União</div>
+    <div class="value-desc">Espírito de equipe como motor</div>
+  </div>
+  <div class="value-sep"></div>
+  <div class="value-item">
+    <div class="value-word">Excelência</div>
+    <div class="value-desc">No projeto, na entrega, no relacionamento</div>
+  </div>
+  <div class="value-sep"></div>
+  <div class="value-item">
+    <div class="value-word">Respeito</div>
+    <div class="value-desc">Entre equipe, clientes e parceiros</div>
+  </div>
+  <div class="value-sep"></div>
+  <div class="value-item">
+    <div class="value-word">Foco no Cliente</div>
+    <div class="value-desc">Direto ao consumidor, menos intermediários</div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- DIAGNÓSTICO POR DIMENSÃO -->
+  <h4 style="margin-top:36px;">Radiografia Organizacional</h4>
+
+  <div class="diagnosis-block">
+    <div class="diagnosis-block-header">
+      <div class="diag-icon green">🏗</div>
+      <div class="diag-block-title">Estrutura & Pessoas</div>
+    </div>
+    <div class="diagnosis-block-body">
+      <div class="diag-row">
+        <div class="diag-row-label">Equipe Técnica</div>
+        <div class="diag-row-value">Projetistas que integram competência técnica e consultiva — um perfil híbrido valioso, com potencial de maior especialização e produtividade quando apoiados por processos mais claros.</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-row-label">Consultoras</div>
+        <div class="diag-row-value">Responsáveis pelo processo comercial e pelo relacionamento com o cliente — ponto crítico de conversão. O repertório para comunicar valor e conduzir a jornada do projeto precisa ser aprimorado de forma estruturada.</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-row-label">Montadores</div>
+        <div class="diag-row-value">Equipe própria de montagem — diferencial competitivo relevante em relação a operações que terceirizam este serviço. Garante controle de qualidade, prazo e experiência pós-venda.</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-row-label">Administrativo</div>
+        <div class="diag-row-value">Suporte presente, mas com potencial de maior integração sistêmica com a operação comercial e técnica para redução de ruídos informacionais.</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-row-label">Sócios</div>
+        <div class="diag-row-value">Daniela e Paulo: sócios ativos e presentes, o que demonstra comprometimento — e ao mesmo tempo indica a necessidade de desenvolvimento da capacidade de delegar e de distribuir decisões ao longo da estrutura. Maria, nova liderança consultiva-projetista, representa um ativo importante no fortalecimento da segunda linha da organização.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagnosis-block">
+    <div class="diagnosis-block-header">
+      <div class="diag-icon gold">⚙️</div>
+      <div class="diag-block-title">Processos & Sistemas</div>
+    </div>
+    <div class="diagnosis-block-body">
+      <div class="diag-row">
+        <div class="diag-row-label">Ferramentas</div>
+        <div class="diag-row-value">A organização dispõe de ferramentas de controle, mas que operam de forma paralela e não integrada — gerando retrabalho, dificultando a leitura estratégica e criando pontos de perda de informação na transição entre etapas.</div>
+      </div>
+
+      <div class="diag-row">
+        <div class="diag-row-label">Ritos de Gestão</div>
+        <div class="diag-row-value">Ainda em construção. A organização carece de reuniões periódicas estruturadas, indicadores-chave acompanhados em tempo real e rituais de melhoria contínua que ancorem a cultura de performance.</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-row-label">Comunicação</div>
+        <div class="diag-row-value">Comunicação interna informal e reativa — eficaz para times pequenos e próximos, mas insuficiente para suportar o crescimento. A falta de padronização de informações compartilhadas gera ruídos operacionais e perdas comerciais evitáveis.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagnosis-block">
+    <div class="diagnosis-block-header">
+      <div class="diag-icon terra">📈</div>
+      <div class="diag-block-title">Desempenho Comercial & Potencial</div>
+    </div>
+    <div class="diagnosis-block-body">
+      <div class="diag-row">
+        <div class="diag-row-label">Conversão</div>
+        <div class="diag-row-value">10% — número que deve funcionar como gatilho de urgência. Operações de alto padrão bem estruturadas convertem entre 15% e 25% dos contatos qualificados. A lacuna indica que o problema não é o produto — é o processo e o repertório de venda consultiva.</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-row-label">Programa de Especificadores</div>
+        <div class="diag-row-value">Iniciativa estratégica em desenvolvimento — relacionamento com arquitetos já caminha na direção certa. É um dos maiores geradores de lead qualificado para alto padrão e merece ser formalizado, nutrido e medido com rigor.</div>
+      </div>
+
+      <div class="diag-row">
+        <div class="diag-row-label">Potencial Geográfico</div>
+        <div class="diag-row-value">Sul de Minas e Leste Paulista como fronteiras naturais de expansão — regiões com crescimento imobiliário consistente, presença de classes A/B e baixa competição organizada no segmento de planejados premium.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Síntese diagnóstica:</strong> a Dálmobile Fare é uma organização com fundações sólidas — cultura, marca, infraestrutura e posição de mercado — que ainda não converteu seu potencial em resultado proporcional. O gargalo não é de mercado, nem de produto, nem de capital. É de processo, de sistematização comercial para permitir um novo repertório às lideranças. As condições para o salto existem. O que falta é organizar a corrida.
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ══════════════════════════════════════════
+       SEÇÃO 4 — PLANO DE MOBILIZAÇÃO
+  ══════════════════════════════════════════ -->
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Proposta de Atuação — Motivo Consultoria</div>
+      <div class="section-title">Plano de Mobilização & Ações Estratégicas por Pilar</div>
+    </div>
+  </div>
+
+  <p>A intervenção proposta pela Motivo Consultoria está estruturada em três fases sequenciais e complementares, cada uma ancorada em um pilar de desenvolvimento. A lógica é construtiva: a Fase 1 cria as bases operacionais para que a Fase 2 (liderança) e a Fase 3 (comercial) aconteçam em terreno firme. As fases se sobrepõem intencionalmente — os efeitos de uma potencializam as seguintes.</p>
+
+  <!-- ─── PILAR 1 ─── -->
+  <div class="action-pillar">
+    <div class="action-pillar-header ap-header-green">
+      <div class="ap-number">1</div>
+      <div class="ap-title-wrap">
+        <div class="ap-eyebrow">Fase 1 · Fundação</div>
+        <div class="ap-title">Otimização da Operação</div>
+      </div>
+      <div class="ap-phase">Meses 1–3</div>
+    </div>
+    <div class="action-list">
+
+      <div class="action-item">
+        <div class="action-num">1.1</div>
+        <div class="action-content">
+          <div class="action-name">Mapeamento e Redesenho do Fluxo Operacional</div>
+          <p class="action-desc">Conduzir um diagnóstico prático do fluxo completo da operação — da captação do lead à entrega e pós-venda — identificando os pontos exatos de perda de informação, retrabalho e gargalos na transição entre projetistas e consultoras. O resultado será um mapa de processo simplificado, validado com a equipe, que servirá como referência operacional para todos os colaboradores. A ação inclui a definição de responsabilidades claras em cada etapa e a criação de checklists de handover entre as funções.</p>
+          <div class="action-tags">
+            <span class="action-tag">Workshop de Processo</span>
+            <span class="action-tag">Entrevistas com Equipe</span>
+            <span class="action-tag">Mapa Visual do Fluxo</span>
+            <span class="action-tag">Checklists Operacionais</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">1.2</div>
+        <div class="action-content">
+          <div class="action-name">Integração Digital com IA — Central de Operação sem Custo Adicional</div>
+          <p class="action-desc">Projetar e implantar uma central de operação digital utilizando ferramentas já disponíveis no mercado sem custo (Notion, Google Workspace, ferramentas de IA generativa), integrando o acompanhamento de projetos, CRM básico, comunicação interna e registro de decisões em um único ambiente acessível por toda a equipe. A IA será aplicada para automação de resumos, extração de próximos passos de reuniões, geração de relatórios de status e padronização de propostas — reduzindo carga operacional e aumentando a consistência das entregas. A Motivo apoiará na curadoria, configuração e treinamento das ferramentas.</p>
+          <div class="action-tags">
+            <span class="action-tag">Notion / Google Workspace</span>
+            <span class="action-tag">IA Generativa Aplicada</span>
+            <span class="action-tag">Capacitação da Equipe</span>
+            <span class="action-tag">Central Única de Projetos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">1.3</div>
+        <div class="action-content">
+          <div class="action-name">Implantação de Ritos de Gestão e Indicadores Essenciais</div>
+          <p class="action-desc">Definir e instalar um conjunto mínimo de ritos de gestão — reunião semanal de pipeline comercial, reunião quinzenal de operação, revisão mensal de indicadores — com pauta padronizada, duração definida e responsáveis claros. Paralelamente, estabelecer um painel de indicadores-chave (taxa de conversão por consultora, tempo médio de projeto, NPS pós-entrega, volume de leads por canal) que permita leitura estratégica em tempo real e embase as decisões das lideranças com dados concretos.</p>
+          <div class="action-tags">
+            <span class="action-tag">Rituais de Gestão</span>
+            <span class="action-tag">Dashboard de KPIs</span>
+            <span class="action-tag">Cultura de Dados</span>
+            <span class="action-tag">Cadência Operacional</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── PILAR 2 ─── -->
+  <div class="action-pillar">
+    <div class="action-pillar-header ap-header-gold">
+      <div class="ap-number">2</div>
+      <div class="ap-title-wrap">
+        <div class="ap-eyebrow">Fase 2 · Desenvolvimento · Paralelo à Fase 1</div>
+        <div class="ap-title">Desenvolvimento de Lideranças</div>
+      </div>
+      <div class="ap-phase">Meses 2–6</div>
+    </div>
+    <div class="action-list">
+
+      <div class="action-item">
+        <div class="action-num">2.1</div>
+        <div class="action-content">
+          <div class="action-name">Mentoria Quinzenal Individual com Daniela e Maria</div>
+          <p class="action-desc">Sessões quinzenais de mentoria com Daniela (sócia) e Maria (liderança consultiva-projetista), conduzidas pela Motivo Consultoria, com foco no desenvolvimento simultâneo de gestão de resultados (planejamento, metas, análise de indicadores, tomada de decisão baseada em dados) e gestão de pessoas (feedback, delegação, desenvolvimento de equipe, resolução de conflitos). O formato quinzenal garante cadência sem sobrecarga, permitindo que as aprendizagens sejam aplicadas no intervalo entre sessões — o que transforma a mentoria em prática real, e não apenas formação teórica. Cada sessão terá um desafio de aplicação concreto para o período seguinte.</p>
+          <div class="action-tags">
+            <span class="action-tag">Mentoria Individual</span>
+            <span class="action-tag">Gestão de Resultados</span>
+            <span class="action-tag">Gestão de Pessoas</span>
+            <span class="action-tag">Aplicação Prática Quinzenal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">2.2</div>
+        <div class="action-content">
+          <div class="action-name">Desenvolvimento da Capacidade de Delegar e Construir Segunda Linha</div>
+          <p class="action-desc">Trabalhar com as lideranças o mapa de competências da equipe e a identificação de colaboradoras com potencial de assumir maior responsabilidade — construindo, progressivamente, uma segunda linha de liderança operacional que libere as lideranças para o desenvolvimento estratégico do negócio. Inclui a criação de trilhas simples de desenvolvimento interno, critérios de autonomia por função e ferramentas de feedback estruturado que as líderes possam aplicar no dia a dia com segurança e consistência.</p>
+          <div class="action-tags">
+            <span class="action-tag">Mapa de Competências</span>
+            <span class="action-tag">Segunda Linha de Liderança</span>
+            <span class="action-tag">Delegação Estruturada</span>
+            <span class="action-tag">Feedback como Ferramenta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">2.3</div>
+        <div class="action-content">
+          <div class="action-name">Ampliação do Repertório Estratégico das Lideranças</div>
+          <p class="action-desc">Introduzir frameworks e linguagens de gestão estratégica que permitam às líderes analisar o negócio com maior profundidade: planejamento de crescimento por cenários, análise de margem e mix de produtos, posicionamento competitivo multimarca, gestão da experiência do cliente. O objetivo não é teoria — é dotar Daniela e Maria de instrumentos concretos para decisões mais qualificadas sobre onde e como crescer, com quais marcas, em quais mercados e com qual modelo de equipe. A dimensão financeira é trabalhada como consequência da maturidade de gestão, não como foco isolado. As sessões usarão casos reais da própria Fare como laboratório de análise.</p>
+          <div class="action-tags">
+            <span class="action-tag">Planejamento Estratégico</span>
+            <span class="action-tag">Análise de Margem e Mix</span>
+            <span class="action-tag">Posicionamento Multimarca</span>
+            <span class="action-tag">Casos Reais Fare</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── PILAR 3 ─── -->
+  <div class="action-pillar">
+    <div class="action-pillar-header ap-header-terra">
+      <div class="ap-number">3</div>
+      <div class="ap-title-wrap">
+        <div class="ap-eyebrow">Fase 3 · Aceleração · Paralelo às Fases 1 e 2</div>
+        <div class="ap-title">Potencialização Comercial</div>
+      </div>
+      <div class="ap-phase">Meses 3–6</div>
+    </div>
+    <div class="action-list">
+
+      <div class="action-item">
+        <div class="action-num">3.1</div>
+        <div class="action-content">
+          <div class="action-name">Capacitação em Venda Consultiva de Alto Padrão</div>
+          <p class="action-desc">Programa de capacitação para consultoras e projetistas com foco na venda consultiva adequada ao perfil de cliente A/A+ — que não compra produto, compra confiança, sonho e experiência. O programa incluirá: técnicas de escuta ativa e diagnóstico de necessidades, como apresentar o portfólio Dálmobile e o ecossistema Fare com autoridade, condução da jornada do cliente do primeiro contato ao fechamento, tratamento de objeções de preço no segmento premium e uso de renders e storytelling de projetos como ferramentas de conversão. O formato combinará workshops práticos com roleplay e análise de casos reais da operação.</p>
+          <div class="action-tags">
+            <span class="action-tag">Venda Consultiva Premium</span>
+            <span class="action-tag">Escuta Ativa</span>
+            <span class="action-tag">Roleplay Prático</span>
+            <span class="action-tag">Storytelling de Projetos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">3.2</div>
+        <div class="action-content">
+          <div class="action-name">Comunicação do Ecossistema Fare — Como Vender os Três Pilares com Coerência</div>
+          <p class="action-desc">Capacitar toda a equipe a comunicar com clareza as diferenças e complementaridades entre Dálmobile, Inusittá e Ateliê — sem confundir o cliente, sem canibalizar marcas e aproveitando cada interação como oportunidade de posicionar o cliente na marca certa para o momento certo da sua vida. Incluirá a criação de um guia prático de conversação por perfil de cliente, scripts de qualificação de leads e orientações sobre como conduzir a migração natural de marca ao longo da jornada de vida do cliente (Ateliê → Inusittá → Dálmobile).</p>
+          <div class="action-tags">
+            <span class="action-tag">Comunicação Multimarca</span>
+            <span class="action-tag">Guia de Conversação</span>
+            <span class="action-tag">Qualificação de Leads</span>
+            <span class="action-tag">Jornada do Cliente Fare</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">3.3</div>
+        <div class="action-content">
+          <div class="action-name">Formalização e Crescimento do Programa de Especificadores</div>
+          <p class="action-desc">Estruturar o programa de relacionamento com arquitetos e designers de interiores com rituais, métricas e conteúdo — transformando o que hoje é um esforço de relacionamento informal em um programa de geração de lead qualificado com resultados mensuráveis. A Motivo apoiará na curadoria do conteúdo de formação para especificadores (o que a Dálmobile oferece que outros não oferecem), no design de experiências de networking e visitas técnicas ao showroom, e na criação de um painel de acompanhamento que meça o retorno em projetos e conversões geradas pelo canal de especificadores. O programa será desenhado para servir os três pilares do ecossistema Fare.</p>
+          <div class="action-tags">
+            <span class="action-tag">Programa de Arquitetos</span>
+            <span class="action-tag">Lead Qualificado</span>
+            <span class="action-tag">Experiências de Relacionamento</span>
+            <span class="action-tag">Métricas de Canal</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- VISÃO GERAL FINAL -->
+  <div class="insight-box" style="margin-top:48px;">
+    <span class="insight-label">Visão de Resultado — Horizonte 6 Meses</span>
+    <p>Ao final dos 6 meses do ciclo proposto, a Dálmobile Fare deverá operar com processos integrados e documentados, lideranças com repertório ampliado para gerir resultados e pessoas com autonomia, e uma equipe comercial capaz de converter leads de alto padrão com maior consistência e segurança. Este não é apenas um resultado comercial: é a construção da plataforma organizacional necessária para que o Grupo Fare alce voos maiores na região e se posicione como referência premium no eixo Sul de Minas / Leste Paulista.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div style="display:flex;align-items:center;gap:20px;">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0CAIAAABEtEjdAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAEwWlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDI2LTAxLTIyPC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkV4dElkPjIzNWZlN2VjLWZjMjItNGNhYS1hNDcyLWYxZTk5MTIwZmJjYTwvQXR0cmliOkV4dElkPgogICAgIDxBdHRyaWI6RmJJZD41MjUyNjU5MTQxNzk1ODA8L0F0dHJpYjpGYklkPgogICAgIDxBdHRyaWI6VG91Y2hUeXBlPjI8L0F0dHJpYjpUb3VjaFR5cGU+CiAgICA8L3JkZjpsaT4KICAgPC9yZGY6U2VxPgogIDwvQXR0cmliOkFkcz4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJz4KICA8ZGM6dGl0bGU+CiAgIDxyZGY6QWx0PgogICAgPHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz5Nb3Rpdm9fbG9nb21hcmNhICAtIDEyPC9yZGY6bGk+CiAgIDwvcmRmOkFsdD4KICA8L2RjOnRpdGxlPgogPC9yZGY6RGVzY3JpcHRpb24+CgogPHJkZjpEZXNjcmlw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lXPnzs3UaqtXry4uLs7UasDQEffgsrKyamtrM7JUYWHhPffck5GlgKEm7vHNmTPn5ptvHvw6Dz30UPcbcoCRzJ77qLBx48YdO3b8/vvvA15hzpw5ixcvztT1FBQUTJ06tccXgbvr7Ow8dOjQDz/80OeCZ5555sSJE3v8UFZWVtJkzJgxM2fO7H3B1tbWL7/8svf19+7d29HR0X0yffr0goKCpKc1NzcP7DM/YcKEkpKSpGFnZ+cnn3zSy1HTpk076aSTxo7t4/u29vb27777bmS+NYGMEPdRobCwcN26dWvWrBnwCrW1tamV7K/y8vJly5ZdfPHFp5xySvpHtbW17du3b+fOndu3b//22297fM5zzz13xRVXpLlgbm7uRx991PtzmpqaysrKuh7W19en8yammpqapUuXJj3tyiuvfOutt9K8tu5uvfXWJ554Imn42WefnXfeeUnD8ePH33jjjYsWLSorK5s0aVL6p2htbf3www9feuml+vr61tbWAVwkI5ZtmdGiqqpqwK+FLlu2bJCvys6YMePdd9995ZVXFi5c2K+yJxKJnJycc88994EHHvj0009H1aZ/eXl56vDll19Ofdrnn3/+7LPPzp8/v19lTyQSeXl58+bNq6ur27t374IFCwZ+rYw84j5a5OXlPfLIIwM7cOPGjYM59dy5c997771LLrlkMIskEon8/PwtW7bU1dUNcp2jQmFh4bx585KGHR0dL7zwQvfJXXfdtWvXrqKiokGerri4eNeuXTfccMMg12HkEPdRpKKiYv78+f09as2aNaeddtqAT1pcXLx79+7jjz9+wCskqaqqGg3fv99yyy05OTlJw/fff/+rr77qerho0aK6urrBb5f9Kzs7u76+/qKLLsrIagw7cR9FxowZs3nz5n4dUlRUdPfddw/mpFu3bj3hhBMGs0KqDRs2DP571ZFs3LhxPd7gVF9f3/XngoKCxx9/vM8XTvslJyfn6aefzuCCDCNxD6ujo6OzszNpWFpaunz58vQX2bRp04QJE5KG7e3taR5+4YUXXnXVVemfLk0TJ0688847M77syHHTTTel/m+ppaWlsbGx6+Htt98+bdq0jJ965syZV199dcaX5f/nbpmwDh8+/Prrr1933XVJ8/Xr17/44ou//vprnytcdtllCxcuTJ03Njam3hPSo//aw21ubt63b9/hw4f7XGHKlCmzZs1K3aC4/vrrV61a1fVwz549/3VXX3l5edKPhWlvb9+5c2fv5/3666/7vLYhMnbs2JUrV6bOGxsb29rauh6mfmUTiURnZ2dTU9PBgweT7tFMlZWVVVRUdMEFF6R+aPHixa+99lo/r5oRR9wju++++xYsWJD0g3+nTp1aXV2dzrb1Y489lvq//i+++KKhoSHNuJ9//vmpw7q6un5t9ZSWlr7zzjt5eXndh2eccUZRUVHXbwjZsGHDfx3e0tKSFPe2traKior0L+B/tnz58tQfsfnHH388+eST3SfnnHNO0nM6OjoqKyt37NjRr3M988wzScPZs2envwIjlm2ZyJqbm7du3Zo6v+OOO84666zej73ttttmzZqVOl+3bl362zInn3xy0qS9vX3t2rVpHv6vpqam3bt3p877/CscjfLz83t8O8Lzzz9/8ODBroeTJ09O/SmVTU1N/Sp7IpHYtm1b6q/Qmj59er8WYWQS9+BqampS3+GZm5v76KOP9nJUfn5+dXV16vzNN99Mvc+6F8cdd1zS5McffxzAm2W6d61Lxl+nHQlqampOPfXUpOFff/2V9PWaMmVK6rE9fpb69P333ydNcnJyMnh3E8NF3IP77bffampqUufXXHNNL29auf/++1PfavT333933+ZOR6bu5ehxBzmzN4qMBP/1cndDQ8M333zTfdLj3z319fN0jJLP7SjkSxjftm3beny3/ebNm3v8N1xSUrJixYrUeUNDw8cff5z56yORSCQSubm59fX1qS8d//TTT+vXrx+WS+Ko9g8AAAD//+3dW2iX9R/A8cchE5ZZ/mmYRKmdKMqgmoekQHIj1BkrCIkVEWb266IoisXSvFlEYrvpNIO86IQdKCMqxE3dhSU6D5nQhpKaNsW5zLmpoM7/xUBkvzl3atvv83u9rtbz++3Z13z2Zj77Pt+vuGeFsrKy9B/rJk+e/MILL6S/+e23307ffPXYsWMS859655130heNSZKkoqKiqalp8MdDphP3rFBdXf3dd9+lHy8vL++0imFRUVFJSUn6O5cvX37o0KH/anxZ74knnujyhszWrVvffffdwR8PAYh7tnjttddOnTrV6WB+fv7F68bk5OQsW7ZsxIgRnd62Z8+e5cuX/+dDzFYPPPDAihUr0m+RnTx58plnnrnsjHXokrhni0tNi1y4cOGFuwGpVKrLp1oWL1588eMzDKB77rnn66+/zsvLS39p6dKl3S/dDt0Q9yzS5bTI3Nzcjml2Y8eOXbx4cfpnbdiw4csvvxyM8WWf6dOnr1mzZty4cekvrVmzxr+W6A9xzyKXmhb50EMPlZSULF26NH329Llz58rKygZldFnn8ccf//nnn6+55pr0l/74448B3PeK7CTu2eVS0yIrKysXLVqUfvzTTz/dvHlzn79c+rOsfVufduTILtbJ6PmDssPN6NGj33///c8//zz9Ia8kSZqamh599NHuN8Dr8s/e5f+ly+ryb+Ts2bN9OBXDirhnnS6nRU6aNCn9cfaWlpYub9T0XKdd6JIkyc/PT1+T4LJuvvnm9IP//vtvH4c1dHJyclKpVENDw/PPP5/+i+skSY4fPz5//vz6+vruz3Pw4MH0g33YaSsnJ2fSpEmdDp45c6Yn68oxzIl71rnUtMh0lZWV6c+m98qRI0c6HcnJyamqqurVbnCPPfZYcXFx+vGLt60YzkaMGHHdddfNnTu3srLyzz///OCDDy61VG9zc/PcuXPXr19/2XP+888/6as43Hnnna+//nrPBzZy5Mhly5aNHz++0/F+/qUzTFgVMht1uVpkJ3v37u1+/Zme2LRpU/reT4888khRUdHevXt7MgNn3Lhx6WutJEly4MCB3bt393N4g2Pt2rU9eduhQ4cefvjhurq6Hp52y5YtM2fO7HSwoqLixRdfPHjwYE+W/L3++us7PeXQoT834hg+xD0bdUyLfOWVV7p5zxtvvJE+L763Pvvss/Ly8vT7D6NHj548eXJ/ztyr9cuGvw0bNjz11FN//fVXzz/lm2++SY97kiT5+fn5+fn9GcyqVav68+kME27LZKkup0VesHHjxk4bMfdNfX39xZsHDZSWlpbKysoBP+2QOHv27FtvvTVr1qxelT1JkpUrVzY0NAz4eOrq6np4145hTtyz1KWmRSZJcu7cud6u/tiNl19+OX3F8H4qKyvrbQoHR2+fJq2pqZk+fXp5eXkfHkM9depUKpU6ffp0bz+xG62tralUagBPyBAS9+x1qWmRq1at+uWXXwbqqzQ1Nc2ePXv//v0Dcrb29vYlS5ZUVVUNyNkGXM9/Fbl58+aSkpLCwsKtW7f2+cutX7++tLR0oPre0tIyf/78nt/0Z5gT96yWPi3yxIkTvZpx0RP19fVTp0794osv+jkzvb6+vri4uKKiYqAGNuBWrFhx9OjRbt5w9OjRqqqqe++9d9q0ad9//33/v+K33347Y8aMTZs29fM8a9eunTZtmq1TI/EL1axWXV29fPnyV199teM/z5w589JLLw3UT9kXO3LkSGlp6ZtvvrlgwYIZM2bccsstV199dU8eaDp+/Pjhw4d//fXX1atX//DDD8N8Fa0DBw50THksKCgYNWpUe3v7sWPHDh8+vGfPnp07d9bW1tbW1g7480Hbt2+/7777CgsLS0tLCwoKbrjhhjFjxlz2s9rb25ubmw8ePLhu3bqvvvrKDJl4uniMgmxTWFg4a9as06dPr169+rfffhvq4USQm5ubm5vb2to61AMhe4k7QEDiDhCQuAMEJO4AAYk7QEDiDhCQuAME5AnVIPLy8qZMmdL9Kr7Qjby8vIKCApdQGOKe8ebNm7dt27bW1tbNmze3tbXV1dXNnj17qAdFJpk3b97WrVtbW1u3bNnScQnNmTNnqAdFf7ktk9k++eSTJ598Mv34ypUrFyxYMPjjIeOsXLny6aef7vK4Syij9WW3YoaJ5557rry8vOPjlpaW33///corrxw1alSSJHfffffff//d5aKPcMGiRYuWLFnS8XFLS8uuXbtGjx594RJqbGx0CWUuP7lnqquuuqqxsTEvLy9JkoULF3788cfnz5/v2H/5vffeS5Kkra3t2muvtbwJl3LxJZRKpT766KP29vacnJxnn332ww8/TJKkra1t/PjxJ06cGOqR0hfinqkKCws7Nuesrq4uKiq6+KWampoHH3wwSZJ9+/adPHlyaMbHsHfFFVdMmDAhSZJ169Z12ur2wiU0c+bM2traoRkf/WPJ30x1YQ/S9H84b9++veM7c+LEiYM8KjJR+oYh27Zt67iE7rrrLnHPUGbLZKqmpqaOD/73v/91emns2LGDPhwyWDeXUHNz86APh4HhtkymuuOOO3bt2pUkSVNT08SJEy/cfhkzZsy+ffs6vjmLi4sHfP9Swrjppps6doPq5hK67bbb/ottuBkE4p7BLtwY3b17d1VVVUNDw+23355KpW688cakq3vx0En3l1BNTU1hYeFQj5E+EvcMNmHChI65a+kvtbW13XrrrY2NjYM/KjKISygw99wz2P79+6dOnbpjx45Ox3fs2DFlyhTfllzWpS6huro6l1Cm85N7xsvJyZkzZ879998/efLknTt3bty48aeffhrmG0kzrKRfQj/++OP58+eHelz0i7gDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBCTuAAGJO0BA4g4QkLgDBPR/NBNvoRIuU64AAAAASUVORK5CYII=" alt="Motivo" class="doc-footer-logo">
+    <span>DIAGNÓSTICO DÁLMOBILE FARE · 2026</span>
+  </div>
+  <div>CONFIDENCIAL · USO RESTRITO AO GRUPO FARE</div>
+</div>
+
+</body>
+</html>
